@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PorkTrack - Plateforme de suivi d'élevage porcin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#2E7D32',
+                        'dark-green': '#1B5E20',
+                        'light-bg': '#F5F5F5',
+                        'dark-gray': '#212121',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #2E7D32;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231B5E20' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.2);
+        }
+
+        /* Carousel Styles */
+        .carousel-slide.active {
+            opacity: 1 !important;
+        }
+        
+        .carousel-indicator.active {
+            background-color: white !important;
+            width: 2rem;
+        }
+        
+        .carousel-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="smooth-scroll bg-light-bg">
+    <!-- Header / Navigation -->
+    <header class="bg-primary-green shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-pig text-white text-3xl"></i>
+                    <div>
+                        <h1 class="text-white text-2xl font-bold">PorkTrack</h1>
+                        <p class="text-green-100 text-xs">Votre partenaire d'élevage intelligent</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="text-white hover:text-green-100 transition font-medium">Accueil</a>
+                    <a href="#fonctionnalites" class="text-white hover:text-green-100 transition font-medium">Fonctionnalités</a>
+                    <a href="#formation" class="text-white hover:text-green-100 transition font-medium">Formation</a>
+                    <a href="#tarifs" class="text-white hover:text-green-100 transition font-medium">Tarifs</a>
+                    <a href="#contact" class="text-white hover:text-green-100 transition font-medium">Contact</a>
+                    <a href="#connexion" class="bg-white text-primary-green px-6 py-2 rounded-full font-semibold hover:bg-green-50 transition">Connexion</a>
+                </div>
+                
+                <button class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Carousel -->
+    <section id="accueil" class="relative overflow-hidden">
+        <!-- Carousel -->
+        <div class="carousel-container relative h-[600px] md:h-[700px]">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active absolute inset-0 transition-opacity duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-green/95 to-primary-green/80"></div>
+                <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1600&h=900&fit=crop" 
+                     alt="Élevage moderne de porcs" 
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-3xl text-white">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-6 fade-in">
+                                Gérez votre élevage porcin avec intelligence
+                            </h2>
+                            <p class="text-xl md:text-2xl mb-8 fade-in">
+                                Une plateforme complète pour le suivi de vos porcs, la gestion de l'alimentation et la formation assistée par IA
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 fade-in">
+                                <a href="#demo" class="bg-white text-primary-green px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-50 transition shadow-lg">
+                                    <i class="fas fa-play-circle mr-2"></i>Voir la démo
+                                </a>
+                                <a href="#inscription" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-primary-green transition">
+                                    <i class="fas fa-user-plus mr-2"></i>S'inscrire gratuitement
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-r from-dark-green/95 to-primary-green/80"></div>
+                <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1600&h=900&fit=crop" 
+                     alt="Porcs en bonne santé" 
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-3xl text-white">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                                Santé et bien-être optimisés
+                            </h2>
+                            <p class="text-xl md:text-2xl mb-8">
+                                Suivi vétérinaire complet, rappels automatiques et base de données médicales
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="#fonctionnalites" class="bg-white text-primary-green px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-50 transition shadow-lg">
+                                    <i class="fas fa-heartbeat mr-2"></i>Découvrir les fonctionnalités
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-green/90 to-dark-green/85"></div>
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1600&h=900&fit=crop" 
+                     alt="Formation des éleveurs" 
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-4">
+                        <div class="max-w-3xl text-white">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                                Formation assistée par IA
+                            </h2>
+                            <p class="text-xl md:text-2xl mb-8">
+                                Apprenez avec un assistant virtuel intelligent disponible 24/7
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <a href="#formation" class="bg-white text-primary-green px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-50 transition shadow-lg">
+                                    <i class="fas fa-graduation-cap mr-2"></i>Explorer la formation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button onclick="prevSlide()" class="carousel-btn absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-4 rounded-full backdrop-blur-sm transition z-10">
+                <i class="fas fa-chevron-left text-2xl"></i>
+            </button>
+            <button onclick="nextSlide()" class="carousel-btn absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white p-4 rounded-full backdrop-blur-sm transition z-10">
+                <i class="fas fa-chevron-right text-2xl"></i>
+            </button>
+
+            <!-- Indicators -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+                <button onclick="goToSlide(0)" class="carousel-indicator w-3 h-3 rounded-full bg-white active"></button>
+                <button onclick="goToSlide(1)" class="carousel-indicator w-3 h-3 rounded-full bg-white/50"></button>
+                <button onclick="goToSlide(2)" class="carousel-indicator w-3 h-3 rounded-full bg-white/50"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistiques -->
+    <section class="bg-white py-12 shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-primary-green text-4xl font-bold mb-2">500+</div>
+                    <div class="text-dark-gray">Éleveurs actifs</div>
+                </div>
+                <div>
+                    <div class="text-primary-green text-4xl font-bold mb-2">10K+</div>
+                    <div class="text-dark-gray">Porcs suivis</div>
+                </div>
+                <div>
+                    <div class="text-primary-green text-4xl font-bold mb-2">50+</div>
+                    <div class="text-dark-gray">Formations disponibles</div>
+                </div>
+                <div>
+                    <div class="text-primary-green text-4xl font-bold mb-2">98%</div>
+                    <div class="text-dark-gray">Satisfaction client</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fonctionnalités principales -->
+    <section id="fonctionnalites" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark-gray mb-4">
+                    Fonctionnalités complètes
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Tout ce dont vous avez besoin pour gérer efficacement votre élevage porcin
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Suivi des porcs -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="bg-primary-green w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-clipboard-list text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Suivi des porcs</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Fiches individuelles détaillées</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Historique de santé complet</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Suivi de la reproduction</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Statistiques de croissance</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Gestion alimentation -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="bg-primary-green w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-apple-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Gestion de l'alimentation</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Calculateur de rations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Gestion des stocks</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Alertes de rupture</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Recettes nutritionnelles</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Santé & Bien-être -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="bg-primary-green w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-heartbeat text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Santé & Bien-être</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Carnet vétérinaire digital</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Base de données maladies</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Rappels de vaccination</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Conseils d'hygiène</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Formation IA -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="bg-primary-green w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Formation assistée par IA</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Cours en ligne interactifs</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Assistant virtuel intelligent</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Quiz de validation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Parcours personnalisés</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tableau de bord -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="bg-primary-green w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Tableau de bord</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Vue d'ensemble en temps réel</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Analyses de performance</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Graphiques interactifs</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Rapports personnalisés</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Communauté -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="bg-primary-green w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Communauté</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Forum d'entraide</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Partage d'expériences</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Bibliothèque de ressources</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-primary-green mr-2 mt-1"></i>
+                            <span>Vidéos pédagogiques</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Formation IA -->
+    <section id="formation" class="bg-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="bg-primary-green rounded-2xl p-12 text-white">
+                        <i class="fas fa-robot text-6xl mb-6"></i>
+                        <h3 class="text-3xl font-bold mb-4">Assistant IA intelligent</h3>
+                        <p class="text-green-50 text-lg mb-6">
+                            Posez vos questions à tout moment et recevez des réponses personnalisées basées sur votre élevage et votre niveau d'expérience.
+                        </p>
+                        <div class="bg-dark-green rounded-lg p-4 mb-4">
+                            <p class="italic">"Comment améliorer le taux de croissance de mes porcelets ?"</p>
+                        </div>
+                        <div class="bg-dark-green rounded-lg p-4">
+                            <p class="italic">"Quels sont les symptômes de la peste porcine ?"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold text-dark-gray mb-6">
+                        Formez-vous avec l'intelligence artificielle
+                    </h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Notre assistant IA vous accompagne dans votre apprentissage avec des parcours personnalisés, des quiz adaptatifs et des recommandations intelligentes.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="bg-primary-green rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark-gray text-lg">Apprentissage adaptatif</h4>
+                                <p class="text-gray-600">Le contenu s'adapte à votre niveau et vos besoins</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-primary-green rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark-gray text-lg">Support 24/7</h4>
+                                <p class="text-gray-600">L'assistant IA répond à vos questions à tout moment</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-primary-green rounded-full p-2 mr-4 mt-1">
+                                <i class="fas fa-check text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark-gray text-lg">Contenus multimédias</h4>
+                                <p class="text-gray-600">Vidéos, articles et guides pratiques enrichis</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Public cible -->
+    <section class="py-20 bg-gradient-to-b from-light-bg to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark-gray mb-4">
+                    Pour tous les éleveurs
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Que vous soyez petit exploitant ou grande coopérative, PorkTrack s'adapte à vos besoins
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center card-hover">
+                    <div class="w-20 h-20 bg-primary-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-user text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Petits éleveurs</h3>
+                    <p class="text-gray-600">
+                        Outils simples et accessibles pour gérer votre élevage familial efficacement
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center card-hover">
+                    <div class="w-20 h-20 bg-primary-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-building text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Moyens exploitants</h3>
+                    <p class="text-gray-600">
+                        Fonctionnalités avancées pour optimiser la production et la rentabilité
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center card-hover">
+                    <div class="w-20 h-20 bg-primary-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-users-cog text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark-gray mb-4">Coopératives</h3>
+                    <p class="text-gray-600">
+                        Gestion centralisée et formation pour tous vos membres éleveurs
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs / Pricing -->
+    <section id="tarifs" class="py-20 bg-light-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark-gray mb-4">
+                    Nos offres tarifaires
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Choisissez la formule adaptée à la taille de votre élevage
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Plan Starter -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transform transition-all">
+                    <div class="bg-gradient-to-br from-primary-green to-dark-green text-white p-8 text-center">
+                        <i class="fas fa-seedling text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                        <p class="text-green-100 mb-6">Pour les petits éleveurs</p>
+                        <div class="text-5xl font-bold mb-2">10 000 <span class="text-2xl">FCFA</span></div>
+                        <p class="text-green-100">par mois</p>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Jusqu'à <strong>50 porcs</strong></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Suivi santé & alimentation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Tableau de bord basique</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">5 formations incluses</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Support par email</span>
+                            </li>
+                            <li class="flex items-start text-gray-400">
+                                <i class="fas fa-times mr-3 mt-1"></i>
+                                <span>Assistant IA limité</span>
+                            </li>
+                        </ul>
+                        <a href="#inscription" class="block w-full bg-primary-green text-white text-center py-3 rounded-full font-semibold hover:bg-dark-green transition">
+                            Commencer
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plan Pro (Recommandé) -->
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden transform scale-105 border-4 border-primary-green relative">
+                    <div class="absolute top-0 right-0 bg-yellow-400 text-dark-gray px-6 py-2 rounded-bl-2xl font-bold">
+                        <i class="fas fa-star mr-1"></i>POPULAIRE
+                    </div>
+                    <div class="bg-gradient-to-br from-primary-green to-dark-green text-white p-8 text-center">
+                        <i class="fas fa-chart-line text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                        <p class="text-green-100 mb-6">Pour éleveurs confirmés</p>
+                        <div class="text-5xl font-bold mb-2">30 000 <span class="text-2xl">FCFA</span></div>
+                        <p class="text-green-100">par mois</p>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Jusqu'à <strong>200 porcs</strong></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Toutes fonctionnalités incluses</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Tableau de bord avancé</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Formations illimitées</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700"><strong>Assistant IA complet</strong></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Support prioritaire 24/7</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Rapports personnalisés</span>
+                            </li>
+                        </ul>
+                        <a href="#inscription" class="block w-full bg-primary-green text-white text-center py-3 rounded-full font-semibold hover:bg-dark-green transition shadow-lg">
+                            Choisir Pro
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Plan Enterprise -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transform transition-all">
+                    <div class="bg-gradient-to-br from-dark-gray to-gray-700 text-white p-8 text-center">
+                        <i class="fas fa-building text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                        <p class="text-gray-300 mb-6">Pour coopératives</p>
+                        <div class="text-5xl font-bold mb-2">50 000 <span class="text-2xl">FCFA</span></div>
+                        <p class="text-gray-300">par mois</p>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700"><strong>Porcs illimités</strong></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Multi-utilisateurs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Gestion centralisée</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Formation de groupe</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">IA personnalisée</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">API & intégrations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Gestionnaire dédié</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-green mr-3 mt-1"></i>
+                                <span class="text-gray-700">Formation sur site</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="block w-full bg-dark-gray text-white text-center py-3 rounded-full font-semibold hover:bg-gray-800 transition">
+                            Nous contacter
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Garantie -->
+            <div class="mt-16 text-center">
+                <div class="inline-flex items-center bg-white rounded-full px-8 py-4 shadow-lg">
+                    <i class="fas fa-shield-alt text-primary-green text-3xl mr-4"></i>
+                    <div class="text-left">
+                        <div class="font-bold text-dark-gray">Garantie satisfait ou remboursé</div>
+                        <div class="text-gray-600">Essai gratuit de 30 jours - Aucune carte requise</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="hero-pattern text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Prêt à moderniser votre élevage ?
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 text-green-50 max-w-3xl mx-auto">
+                Rejoignez des centaines d'éleveurs qui ont déjà transformé leur façon de travailler
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#inscription" class="bg-white text-primary-green px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-50 transition shadow-lg">
+                    <i class="fas fa-rocket mr-2"></i>Commencer gratuitement
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-primary-green transition">
+                    <i class="fas fa-phone mr-2"></i>Nous contacter
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-pig text-primary-green text-3xl"></i>
+                        <h3 class="text-2xl font-bold">PorkTrack</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        Votre partenaire pour un élevage porcin moderne et efficace
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Plateforme</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary-green transition">Fonctionnalités</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition">Tarifs</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition">Formation</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition">Documentation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Entreprise</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary-green transition">À propos</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition">Carrières</a></li>
+                        <li><a href="#" class="hover:text-primary-green transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary-green rounded-full flex items-center justify-center hover:bg-dark-green transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-green rounded-full flex items-center justify-center hover:bg-dark-green transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-green rounded-full flex items-center justify-center hover:bg-dark-green transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-green rounded-full flex items-center justify-center hover:bg-dark-green transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 PorkTrack. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            
+            indicators.forEach((indicator, i) => {
+                indicator.classList.remove('active');
+                if (i === index) {
+                    indicator.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            showSlide(currentSlide);
+        }
+
+        // Auto-play carousel
+        let autoPlayInterval = setInterval(nextSlide, 5000);
+
+        // Pause auto-play on hover
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoPlayInterval);
+        });
+
+        carouselContainer.addEventListener('mouseleave', () => {
+            autoPlayInterval = setInterval(nextSlide, 5000);
+        });
+
+        // Smooth scroll pour les liens d'ancre
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
